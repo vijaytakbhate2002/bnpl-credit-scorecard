@@ -1,0 +1,33 @@
+Instructions (How to complete assessment with keeping in mind business goals)
+1 - SQL query 
+2 - Goal setting
+3 - Analysis of FPD's are actually increasing overtime and showing which merchant is affected with it
+4 - Apply Feature selection process with IV filtering process. Also don't drop any feature just because it holds lot's of null values.
+5 - Once we confirm on feature selection we will be separating our data in train (oldest 70% of data ), validation (15% after train data boundry) and oot_test (remaining latest 15% data) here data splitting should be done with datetime feature. 
+6 - During the training process of logistic regression we can use WOE but for LightGBM don't use WOE since it create's tree seperation internally.
+7 - We will be building two models logistic regression scorecard and challenger model (Lightgbm scorecard). for both the models all above code should stay exactly same only training differes because of two distinct algorithms.
+8 - Now for model testing we will be using AUC & Gini, Precision, Recall, precision-recall tradeoff (which will help us choose the best threshold according to business goals)
+9 - Now we will be logging our experiments in mlflow so integrate dagshub with mlflow so that I can share my experiments with recruiter.
+10 - Make sure to create readme file with explaining what we did in this project in detailed manner with architectural design.
+
+
+The live business tension ?
+1 - Business team insisting to RAISE the approval rate from the current level of 62 to 75%
+2 - Keep in mind that FPD's are getting increased overtime 
+3 - Find out in which merchant FPD's are increasing?
+----> 
+
+
+Model Specifications expected:
+1 - Model must be able to predict under 2 seconds
+2 - Drop application_id, device_id while training the model
+
+
+B1. Critique a junior data scientist's spec (Wrong assumptions considered by junior)
+
+1 - Collection calls and settled flag will not available before taking loans
+2 - oversampling of the data will disturb class distribution actual NBFC's doesn's have 50:50 ratio 
+3 - random 30% will not help model learn how customer behaviour changes overtime
+4 - Using only AUC for model validation
+5 - Missing bureau data is replaced with median value - in financial risk models there is meaning of missing bureau data
+6 - Should not use same model for credit risk and fraud detection

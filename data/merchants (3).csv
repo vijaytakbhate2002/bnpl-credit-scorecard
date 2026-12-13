@@ -1,0 +1,13 @@
+merchant_id,merchant_name,mcc_category
+MER0001,VoltEdge Electronics,electronics
+MER0002,PixelPoint Gadgets,electronics
+MER0003,Trendora Fashion,fashion
+MER0004,Vasttra Apparel,fashion
+MER0005,GiftGalaxy Cards,gift_card
+MER0006,QuickCard Store,gift_card
+MER0007,WanderWay Travel,travel
+MER0008,JetSetGo Bookings,travel
+MER0009,HomeNest Furnishings,home
+MER0010,DailyCart Grocery,grocery
+MER0011,MediPlus Pharmacy,pharmacy
+MER0012,GameForge Digital,gift_card
