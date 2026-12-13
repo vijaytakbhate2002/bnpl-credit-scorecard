@@ -13,6 +13,30 @@ This repository implements **Part A (Hands-On Build: SQL, Feature Engineering, C
 
 ---
 
+## MLflow Experiment Tracking
+
+The notebooks use DagsHub MLflow experiment tracking directly:
+
+```python
+import dagshub
+
+dagshub.init(
+    repo_owner="takbhatevijay",
+    repo_name="pay_in_3_scorecard_experiments",
+    mlflow=True,
+)
+```
+
+No `DAGSHUB_USER_TOKEN` or `.env` variable is required by the notebook.
+
+- **DagsHub MLflow repository:** https://dagshub.com/takbhatevijay/pay_in_3_scorecard_experiments
+- **Experiment runs:** [Open DagsHub MLflow Runs](https://dagshub.com/takbhatevijay/pay_in_3_scorecard_experiments.mlflow/#/experiments/0/runs?searchFilter=&orderByKey=attributes.start_time&orderByAsc=false&startTime=ALL&lifecycleFilter=Active&modelVersionFilter=All+Runs&datasetsFilter=W10%3D)
+- **Registered model:** `PayIn3LogisticScorecard`
+
+Each logistic-regression run logs the model parameters and validation/OOT test metrics. SQL query output is not logged as an MLflow artifact.
+
+---
+
 ## Architectural Design
 
 ```mermaid
@@ -124,7 +148,6 @@ velocity_assignment/
 ├── artifacts/                                  # Generated charts, decile/policy CSVs, scorecard table
 ├── bnpl_logistic_regression_scorecard.ipynb    # Champion: SQL + EDA + Leakage/IV + WoE + Optuna LR + Points Scorecard
 ├── bnpl_lightgbm_scorecard.ipynb               # Challenger: Identical Steps 1-5 + Optuna LightGBM (No WoE) + Comparison
-├── mlflow.db                                   # Local SQLite MLflow fallback store
 └── README.md
 ```
 
@@ -136,11 +159,7 @@ velocity_assignment/
    ```powershell
    .\.venv\Scripts\Activate.ps1
    ```
-2. **Optional — Enable Remote DagsHub MLflow Logging** (`takbhatevijay/pay_in_3_scorecard_experiments`):
-   Set `DAGSHUB_USER_TOKEN` in your environment or a `.env` file in the workspace root before running Step 9:
-   ```env
-   DAGSHUB_USER_TOKEN=your_dagshub_token_here
-   ```
-   If `DAGSHUB_USER_TOKEN` is unset, both notebooks automatically fall back to `sqlite:///mlflow.db`.
+2. **Configure DagsHub MLflow Logging**:
+   Run the `dagshub.init(...)` block in the notebook. It connects MLflow directly to `takbhatevijay/pay_in_3_scorecard_experiments`; no token environment variable is used.
 3. **Run Order:**
    Run `bnpl_logistic_regression_scorecard.ipynb` first, then `bnpl_lightgbm_scorecard.ipynb` (so Step 8b loads the Champion metrics for side-by-side comparison).
